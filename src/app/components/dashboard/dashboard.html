@@ -1,1 +1,48 @@
-<p>dashboard works!</p>
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Dashboard</h2>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card text-center shadow-sm border-primary">
+        <div class="card-body">
+          <h5 class="card-title">Total Expenses</h5>
+
+          <p class="card-text fs-4 text-primary fw-bold">
+            {{ formatCurrency(getTotalExpenses()) }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card text-center shadow-sm border-success">
+        <div class="card-body">
+          <h5 class="card-title">Number of Expenses</h5>
+
+          <p class="card-text fs-4 text-success fw-bold">{{ getCount() }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card text-center shadow-sm border-success">
+        <div class="card-body">
+          <h5 class="card-title">Highest Expense</h5>
+          <p class="card-text fs-4 text-success fw-bold">
+            {{ formatCurrency(getHighestExpense()) }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card text-center shadow-sm border-success">
+        <div class="card-body">
+          <h5 class="card-title">Average Expense per Transaction</h5>
+          <p class="card-text fs-4 text-success fw-bold">
+            {{ formatCurrency(getAverageExpense()) }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
