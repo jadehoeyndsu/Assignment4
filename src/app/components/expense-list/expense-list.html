@@ -1,1 +1,15 @@
-<p>expense-list works!</p>
+<div class="container mt-4">
+  <h2 class="mb-4" style="color: #e0e0e0">All Expenses</h2>
+
+  @if (getExpenses().length === 0) {
+    <div class="alert alert-info text-center">No expenses made.</div>
+  } @else {
+    @for (expense of getExpenses(); track expense.id) {
+      <app-expense-item
+        [expense]="expense"
+        (deleteExpense)="onDelete($event)"
+        (editExpense)="onEdit($event)"
+      />
+    }
+  }
+</div>
